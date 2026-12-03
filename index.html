@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kira Forex — You Become What You Believe</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#070b1d;color:#fff}
+header{position:sticky;top:0;z-index:50;background:#070b1d;display:flex;justify-content:space-between;align-items:center;padding:16px 5%}
+.logo{font-size:26px;font-weight:900;color:#fff;line-height:1}
+.logo b{color:#2b5cff}.logo small{display:block;font-size:9px;color:#ff2e3e;letter-spacing:1px}
+.topbtn{display:flex;gap:10px}.topbtn a{text-decoration:none;padding:9px 16px;border-radius:25px;font-weight:700;font-size:14px}
+.home{border:1px solid #fff;color:#fff}.portal{background:#2b5cff;color:#fff}
+.hero{padding:70px 5% 30px;text-align:center;background:linear-gradient(rgba(7,11,29,.92),rgba(7,11,29,.98)),url('kira-hero.jpg') center/cover}
+.eyebrow{color:#ff2e3e;font-weight:800;font-size:13px;letter-spacing:1px}
+.hero h1{font-size:48px;line-height:1.1;margin:18px 0}
+.hero h1 span{color:#ff2e3e}.hero p{color:#c3c9e8;margin-bottom:22px}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.cta a{padding:13px 22px;border-radius:25px;text-decoration:none;font-weight:800}
+.c1{background:#2b5cff;color:#fff}.c2{background:#fff;color:#070b1d}
+.pills{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.pills span{background:#131a3a;padding:8px 14px;border-radius:20px;font-size:12px}
+.wrap{padding:30px 5% 80px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.hero h1{font-size:34px}}
+.card{background:#111736;border:1px solid #232b5a;border-radius:18px;padding:22px;animation:float 4s ease-in-out infinite;transition:.3s}
+.card:hover{transform:translateY(-6px);border-color:#ff2e3e;box-shadow:0 15px 35px rgba(255,46,62,.25)}
+.card h3{margin:12px 0 8px}.card p{color:#aab2d8;font-size:14px;line-height:1.6}
+.card a{display:inline-block;margin-top:14px;color:#ff6b76;font-weight:800;text-decoration:none}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.sec{margin:50px 0 0}.sec h2{font-size:28px}.sec>p{color:#aab2d8;margin:8px 0 20px}
+.courses{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:800px){.courses{grid-template-columns:1fr}}
+.course{background:#fff;color:#111;border-radius:18px;overflow:hidden}
+.course img{width:100%;height:180px;object-fit:contain;background:#fff;padding:15px}
+.course .in{padding:18px}.course h3{font-size:18px}.course p{color:#666;font-size:13px;margin:6px 0 12px}
+.price{font-size:22px;font-weight:900}.price s{font-size:14px;color:#999}
+.enroll{display:block;text-align:center;background:#2b5cff;color:#fff;padding:12px;border-radius:25px;text-decoration:none;font-weight:800;margin:14px 0}
+.pay{font-size:11px;color:#888}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:800px){.stats{grid-template-columns:1fr 1fr}}
+.stat{background:#111736;border-radius:16px;padding:20px;text-align:center}
+.stat b{font-size:26px;color:#ff2e3e}.stat p{font-size:12px;color:#aab2d8;margin:6px 0 12px}
+.stat a{background:#2b5cff;color:#fff;padding:9px 16px;border-radius:20px;text-decoration:none;font-weight:700;font-size:13px}
+.portal-box{background:#111736;border-radius:18px;padding:22px;margin-top:50px}
+.prog{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+@media(max-width:800px){.prog{grid-template-columns:1fr}}
+.prog div{background:#0a1030;padding:18px;border-radius:14px}
+.bar{height:8px;background:#333;border-radius:10px;margin:10px 0;overflow:hidden}.bar i{display:block;height:100%;width:65%;background:#2b5cff}
+.ai-btn{position:fixed;bottom:18px;right:18px;background:#070b1d;color:#fff;border:0;padding:12px 18px;border-radius:25px;font-weight:800;cursor:pointer;box-shadow:0 0 20px rgba(255,46,62,.6)}
+.chat{position:fixed;bottom:70px;right:18px;width:300px;background:#fff;color:#111;border-radius:16px;overflow:hidden;display:none;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.chat-head{background:#070b1d;color:#fff;padding:12px;display:flex;justify-content:space-between}
+.msg{padding:10px}.msg p{background:#eee;padding:10px;border-radius:12px;margin-bottom:8px;font-size:13px}.msg p.me{background:#2b5cff;color:#fff;text-align:right}
+.chat input{width:75%;padding:10px;border:0}.chat button{width:25%;background:#070b1d;color:#fff;border:0;padding:10px}
+footer{text-align:center;color:#777;font-size:14px;padding:20px}
+/* ADD THIS - NEW MOVING EFFECT FOR POPULAR COURSES */
+.course{
+animation: courseWave 3s ease-in-out infinite;
+position: relative;
+overflow: hidden;
+}
+.course:nth-child(1){ animation-delay: 0s; }
+.course:nth-child(2){ animation-delay: 0.4s; }
+.course:nth-child(3){ animation-delay: 0.8s; }
+
+@keyframes courseWave{
+0%, 100%{ transform: translateY(0); }
+50%{ transform: translateY(-10px); }
+}
+
+.course::after{
+content: "";
+position: absolute;
+top: 0;
+left: -100%;
+width: 60%;
+height: 100%;
+background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
+animation: shineMove 3s ease-in-out infinite;
+}
+@keyframes shineMove{
+0%{ left: -100%; }
+50%, 100%{ left: 150%; }
+}
+
+.course:hover{
+transform: translateY(-12px) scale(1.03);
+box-shadow: 0 20px 40px rgba(43,92,255,0.35);
+}
+/* KIRA CIRCLE PICTURE */
+.about-kira{
+text-align: justify;
+padding: 40px 20px;
+max-width: 1200px;
+display: flex;
+gap: 30px;
+}
+.kira-pic{
+width: 180px;
+height: 180px;
+object-fit: cover;
+border-radius: 50%;
+border: 4px solid #2b5cff;
+box-shadow: 0 0 25px rgba(43,92,255,0.5);
+margin-bottom: 15px;
+}
+.about-kira h2{ font-size: 28px; margin: 5px; }
+.about-kira h3{ color: #8ea8ff; font-size: 16px; margin: 0 0 15px; }
+.about-kira p{ font-size: 15px; line-height: 1.6; }
+</style>
+</head>
+<body>
+<header><div class="logo">KIRA <b>FOREX</b><small>YOU BECOME WHAT YOU BELIEVE</small></div><div class="topbtn"><a class="home" href="#">Home</a><a class="portal" href="#portal">Login / Portal →</a></div></header>
+
+<section class="hero">
+<div class="eyebrow">★ KIRA FOREX • QUEEN OF FOREX • SOUTH AFRICA</div>
+<h1>Welcome to my world of <span>trading !!</span><br>Learn. Trade. Grow.</h1>
+<p>Discover your path to financial freedom.</p>
+<div class="cta"><a class="c1" href="#ecosystem">Enter Ecosystem →</a><a class="c2" href="#" onclick="toggleChat()">Ask Kira AI 💬</a></div>
+<div class="pills"><span>✓ 10K+ Students</span><span>✓ Signals • Mentorship</span><span>✓ Prices</span><span>✓ 24/7 AI Support</span></div>
+</section>
+
+<!-- ABOUT KIRA SECTION -->
+<section class="about-kira">
+<img src="kira.jpg" alt="Kira Forex" class="kira-pic">
+<div class="kira-text">
+<h2>Meet Kira</h2>
+<h3>Lamidi Sikira, aka Kira Forex</h3>
+<p>
+Kira started as a retired teacher with a big dream and a small beginning.
+She did not come from wealth — she came from discipline, faith, and a willingness to learn.
+From those modest beginnings, she taught herself forex trading, stayed consistent through wins and losses, and turned her skill into a movement.
+</p>
+<p>
+Today, she is the Founder & CEO of Kira Forex Trading Academy, Founder of Africa's Female Forex Traders,
+and Founder of The Kira Foundation (2022) which helps youths and the elderly across Ghana and Africa.
+With over 10 years in the markets, she has won Best Female Forex Trader of the Year in South Africa,
+Most Influential Trader, Africa's Under 40 CEOs Award, and in 2024 she received an Honorary Doctorate
+from Prowess University, USA for her work in wealth creation and charity.
+</p>
+<p><b>Her message is simple: You don't need to be rich to start. You need discipline to finish.</b></p>
+</div>
+</section>
+
+<div class="wrap" id="ecosystem">
+<div class="grid">
+<div class="card">🎓<h3>1. LEARN — Kira Academy</h3><p>Forex courses from Beginner to Advanced. Price Action, Risk, Psychology. Certificates included.</p><a href="#courses">Explore Courses →</a></div>
+<div class="card">📈<h3>2. TRADE — Trade With Me</h3><p>Live signals, copy trades & strategies. Trade with Kira every week.</p><a href="#courses">See Signals →</a></div>
+<div class="card">👑<h3>3. MENTORSHIP — 1-on-1</h3><p>Personal coaching with Kira. Plan, discipline & growth.</p><a href="#courses">Book Mentorship →</a></div>
+<div class="card">👩🏾‍🤝‍👩🏾<h3>4. COMMUNITY — Female Traders</h3><p>Africa's Female Forex Traders. We don't compete, we collaborate.</p><a href="#">Join Community →</a></div>
+<div class="card">❤️<h3>5. FOUNDATION — Kira Foundation</h3><p>Empowering women & youth through trading education.</p><a href="#">Support →</a></div>
+<div class="card">🎤<h3>6. EVENTS — Summits</h3><p>Sandton Summit, webinars, workshops & meetups.</p><a href="#">See Events →</a></div>
+</div>
+
+<div class="sec" id="courses"><h2>Popular Courses — Kira Academy</h2><p>Pay in CFA (Cameroon), in GHS (Ghana) or US Dollars. Secure checkout.</p>
+<div class="courses">
+<div class="course"><img src="kira-hero.jpg"><div class="in"><h3>Forex Beginner</h3><p>Learn Forex from zero. 28 lessons • Certificate</p><div class="price">$86.22 <s>$172.51</s></div><a class="enroll" href="#">Enroll Now</a><div class="pay">Pay with MoMo • Telecel Cash • Orange Money • AT Money</div></div></div>
+<div class="course"><img src="kira-hero.jpg"><div class="in"><h3>Price Action Pro</h3><p>Master charts, entries & risk. 34 lessons • Live trading</p><div class="price">$143.74</div><a class="enroll" href="#">Enroll Now</a><div class="pay">Pay with MoMo • Telecel Cash • Orange Money • AT Money</div></div></div>
+<div class="course"><img src="kira-hero.jpg"><div class="in"><h3>Mentorship — Monthly</h3><p>1-on-1 + signals + VIP support</p><div class="price">$57.46 /month</div><a class="enroll" href="#">Join Mentorship</a><div class="pay">Pay with MoMo • Telecel Cash • Orange Money • AT Money</div></div></div>
+</div></div>
+
+<div class="sec"><h2 style="text-align:center">Follow The Movement</h2><p style="text-align:center">The biggest female trading community in Africa.</p>
+<div class="stats">
+<div class="stat">▶️<br><b>10K+</b><p>Students<br>Across Africa</p><a href="#">Join →</a></div>
+<div class="stat">📸<br><b>57.5K</b><p>Instagram<br>@kiraforex</p><a href="#">Follow →</a></div>
+<div class="stat">⭐<br><b>4.9 / 5</b><p>Student Reviews<br>110+ Reviews</p><a href="#">Read →</a></div>
+<div class="stat">🌍<br><b>1M+</b><p>Community Reach<br>SA • Cameroon & Beyond</p><a href="#">Join Ecosystem →</a></div>
+</div></div>
+
+<div class="portal-box" id="portal"><h2>Welcome back 👋</h2><p style="color:#aab2d8">One account for everything. Ghana - Cameroon - USA</p>
+<div class="prog">
+<div><small>FOREX COURSE</small><h3>65% Complete</h3><div class="bar"><i></i></div><a href="#" style="background:#2b5cff;color:#fff;padding:10px 16px;border-radius:20px;text-decoration:none;font-weight:700;display:inline-block">Continue Learning →</a></div>
+<div><small>SIGNALS</small><h3 style="color:#22c55e">● ACTIVE</h3><p style="color:#aab2d8;font-size:13px">Balance: $716.42 • This month: $104.73</p></div>
+<div><small>CERTIFICATE</small><h3>🏆 Ready soon</h3><p style="color:#aab2d8;font-size:13px">Finish 100% to unlock certificate</p></div>
+</div>
+<br><a href="#" style="border:1px solid #fff;color:#fff;padding:10px 16px;border-radius:20px;text-decoration:none">← Back to Home</a></div>
+</div>
+
+<footer>© 2026 Kira Forex • Ghana - Cameroon - USA • Ecosystem built by CAISY</footer>
+<!-- KIRA AI - FIXED -->
+<button class="ai-btn" onclick="toggleChat()">💬 Kira AI</button>
+
+<div class="chat" id="chat">
+<div class="chat-head">
+<span>💬 Kira AI • Online</span>
+<span style="cursor:pointer" onclick="toggleChat()">—</span>
+</div>
+<div class="msg" id="chatBox">
+<p>Hello, I'm Kira AI. How can I help you?</p>
+</div>
+<div style="display:flex">
+<input id="chatInput" placeholder="Ask me anything..." onkeydown="if(event.key==='Enter') sendMsg()">
+<button onclick="sendMsg()">Send</button>
+</div>
+</div>
+
+<script>
+// KIRA AI - Educated on Kira Forex Academy
+const kiraKnowledge = {
+"learn|beginner|course|start": "For beginners, start with Forex Beginner - $86.26. 28 lessons from zero to your first trade. It covers basics, charts, risk and psychology. Want me to show you the lessons?",
+"price|action|pro|advanced": "Price Action Pro - $249.99. 34 lessons. You learn entries, chart patterns, risk management and live trading with Kira. This is for traders who already know basics.",
+"mentor|1-on-1|coaching|personal": "Mentorship - $99.99/month. 1-on-1 with Kira, personal trading plan, weekly review and VIP signals. This is the fastest way to grow.",
+"signal|trade with me|trade": "Trade With Me gives you live signals, copy trades and weekly live trading with Kira. You also get risk levels for each signal.",
+"community|female|women|join": "Community is Africa's Female Forex Traders. We don't compete, we collaborate. 10K+ women across Africa learning and trading together.",
+"foundation": "Kira Foundation empowers women and youth with free trading education. You can support or apply for sponsorship.",
+"event|summit|meetup|webinar": "Next events: Sandton Summit, weekly webinars and trading meetups in Johannesburg. I can notify you when the next one opens.",
+"price|cost|pay|payment|rand": "We accept MOMO, AT Money, Orange Money, Telecel Cash and EFT. All prices in US Dollars. Beginner $149.99, Pro $249.99, Mentorship $99.99/month.",
+"certificate": "Yes, you get a certificate after you finish 100% of your course. It appears in your Portal automatically.",
+"hello|hi|hey": "Hello, I'm Kira AI. How can I help you?",
+"thank": "You're welcome! You become what you believe. Anything else?",
+"who is kira|about kira|kira": "Kira is the Queen of Forex. Founder of Kira Forex Academy in Johannesburg. She teaches women across Africa to trade with confidence and discipline."
+};
+
+function toggleChat(){
+var c = document.getElementById('chat');
+c.style.display = c.style.display === 'block' ? 'none' : 'block';
+// Chat does NOT clear when you close/open - history stays
+}
+
+function sendMsg(){
+var input = document.getElementById('chatInput');
+var text = input.value.trim();
+if(!text) return;
+
+var box = document.getElementById('chatBox');
+box.innerHTML += '<p class="me">'+text+'</p>';
+input.value = '';
+
+// Find answer from Kira Academy knowledge
+var lower = text.toLowerCase();
+var answer = "I can help you with Learn, Trade, Mentorship, Community, Foundation or Events. For example, ask me: 'What is the beginner course?' or 'How much is mentorship?'";
+
+for(var key in kiraKnowledge){
+var words = key.split('|');
+for(var w of words){
+if(lower.includes(w)){ answer = kiraKnowledge[key]; break; }
+}
+if(answer !== "I can help you with Learn, Trade, Mentorship, Community, Foundation or Events. For example, ask me: 'What is the beginner course?' or 'How much is mentorship?'") break;
+}
+
+setTimeout(function(){
+box.innerHTML += '<p>'+answer+'</p>';
+box.scrollTop = box.scrollHeight;
+}, 500);
+box.scrollTop = box.scrollHeight;
+}
+</script>
+
+</body>
+</html>
