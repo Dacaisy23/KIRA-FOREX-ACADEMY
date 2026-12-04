@@ -107,6 +107,37 @@ margin-bottom: 15px;
 .about-kira h2{ font-size: 28px; margin: 5px; }
 .about-kira h3{ color: #8ea8ff; font-size: 16px; margin: 0 0 15px; }
 .about-kira p{ font-size: 15px; line-height: 1.6; }
+
+/* FIX KIRA TEXT ON PHONE ONLY */
+@media (max-width: 768px){
+.about-kira{
+flex-direction: column !important;
+align-items: center !important;
+padding: 20px 15px !important;
+}
+.kira-pic{
+width: 160px !important;
+height: 160px !important;
+margin-bottom: 10px !important;
+}
+.kira-text{
+width: 100% !important;
+}
+.kira-text h2{
+text-align: center !important;
+font-size: 24px !important;
+}
+.kira-text h3{
+text-align: center !important;
+font-size: 14px !important;
+}
+.kira-text p{
+text-align: left !important;
+font-size: 15px !important;
+line-height: 1.7 !important;
+word-spacing: normal !important;
+}
+}
 </style>
 </head>
 <body>
